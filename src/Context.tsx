@@ -1,10 +1,21 @@
-import { ReactElement } from 'react';
+import { createContext, useContext, ReactNode } from 'react';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
-export function ThemeProvider(props: {
+const ThemeContext = createContext<Theme>('light');
+
+export function ThemeProvider({
+    theme,
+    children,
+}: {
     theme: Theme;
-    children: ReactElement;
-}) {}
+    children: ReactNode;
+}) {
+    return (
+        <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+    );
+}
 
-export function useTheme(): Theme {}
+export function useTheme(): Theme {
+    return useContext(ThemeContext);
+}
